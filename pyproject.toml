@@ -1,0 +1,25 @@
+[project]
+name = "eight"
+version = "0.1.0"
+description = "智能门铃软件骨架：外机感知 + 内机提醒中心"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+# 本地语音识别 + 麦克风录音；不装也能用键盘输入跑通全部逻辑
+voice = ["sherpa-onnx", "numpy", "sounddevice"]
+# 用本机摄像头当外机摄像头（--camera / --watch）
+# 5.x 的 headless 构建缺少 objdetect（CascadeClassifier），先锁 4.x
+camera = ["opencv-python-headless>=4.8,<5"]
+
+[project.scripts]
+eight-indoor = "app.indoor:main"
+eight-outdoor = "app.outdoor:main"
+eight-evaluate = "app.evaluate:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]

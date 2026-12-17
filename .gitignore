@@ -1,0 +1,23 @@
+# 虚拟环境
+.venv/
+
+# Python 缓存与构建产物
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# 运行时产物（数据库、断网缓存、访客照片）
+eight_events.db
+*.corrupt-*
+outdoor_spool.jsonl
+outdoor_spool.jsonl.tmp
+data/
+
+# 模型：ASR 模型 228MB，不入库，按 README 下载；人脸检测小模型保留
+models/sensevoice/
+
+# IDE
+.idea/
